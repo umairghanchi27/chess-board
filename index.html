@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ur">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Chessboard — HTML only</title>
+  <style>
+    /* پورا اسٹائل اسی HTML فائل کے اندر ہے */
+    :root{
+      --light: #f6f7e9; /* ہلکا خانہ */
+      --dark:  #7aa062; /* ہرا خانہ */
+      --size: 64px;     /* ایک خانہ کا سائز (بدل سکتے ہیں) */
+    }
+    body{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      min-height:100vh;
+      margin:0;
+      font-family: "Segoe UI Symbol", "DejaVu Sans", "Noto Color Emoji", Arial, sans-serif;
+      background:#efefef;
+    }
+
+    .board{
+      display: grid;
+      grid-template-columns: repeat(8, var(--size));
+      grid-template-rows: repeat(8, var(--size));
+      gap:0;
+      border: 6px solid #444;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    }
+
+    .square{
+      width:var(--size);
+      height:var(--size);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size: calc(var(--size) * 0.7);
+      line-height:1;
+      user-select:none;
+    }
+
+    /* alternate colors: top-left (a8) is dark in many diagrams — ہم a1 سفید کے مطابق بناتے ہیں:
+       چونکہ ہم HTML میں rows اوپر سے نیچے لکھیں گے، اس لئے nth-child rules استعمال کریں گے */
+    .board > .square:nth-child(odd)  { background: var(--dark);  color: white; }
+    .board > .square:nth-child(even) { background: var(--light); color: black; }
+
+    /* لیکن چونکہ grid میں ہر نیا row 8 کے قابل ہوتا ہے، ہمیں ہر دوسرے row کو شِف کرنا پڑے گا */
+    /* rows 2,4,6,8 (1-based index) کے لئے کل میں 8 عناصر ہیں؛ ہم CSS trick سے alternate rows shift کریں */
+    .board > .square:nth-child(n + 9):nth-child(-n + 16),
+    .board > .square:nth-child(n + 25):nth-child(-n + 32),
+    .board > .square:nth-child(n + 41):nth-child(-n + 48),
+    .board > .square:nth-child(n + 57):nth-child(-n + 64) {
+      /* ان rows میں رنگ الٹائیں */
+      background: var(--light);
+      color: black;
+    }
+    .board > .square:nth-child(n + 9):nth-child(-n + 16):nth-child(odd),
+    .board > .square:nth-child(n + 25):nth-child(-n + 32):nth-child(odd),
+    .board > .square:nth-child(n + 41):nth-child(-n + 48):nth-child(odd),
+    .board > .square:nth-child(n + 57):nth-child(-n + 64):nth-child(odd) {
+      background: var(--dark);
+      color: white;
+    }
+
+    /* پیسز کے لیے کلاسیں */
+    .piece.white { filter: none; }
+    .piece.black { filter: none; }
+
+    /* چھوٹی responsive کرتی ہے */
+    @media (max-width:420px){
+      :root{ --size: 36px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- نوٹ: grid میں ہم اوپر سے نیچے لکھ رہے ہیں (rank 8 سے rank 1 تک) -->
+  <div class="board" role="grid" aria-label="Chessboard">
+    <!-- Rank 8: black major pieces -->
+    <div class="square"><span class="piece black" aria-hidden="true">♜</span></div>
+    <div class="square"><span class="piece black">♞</span></div>
+    <div class="square"><span class="piece black">♝</span></div>
+    <div class="square"><span class="piece black">♛</span></div>
+    <div class="square"><span class="piece black">♚</span></div>
+    <div class="square"><span class="piece black">♝</span></div>
+    <div class="square"><span class="piece black">♞</span></div>
+    <div class="square"><span class="piece black">♜</span></div>
+
+    <!-- Rank 7: black pawns -->
+    <div class="square"><span class="piece black">♟</span></div>
+    <div class="square"><span class="piece black">♟</span></div>
+    <div class="square"><span class="piece black">♟</span></div>
+    <div class="square"><span class="piece black">♟</span></div>
+    <div class="square"><span class="piece black">♟</span></div>
+    <div class="square"><span class="piece black">♟</span></div>
+    <div class="square"><span class="piece black">♟</span></div>
+    <div class="square"><span class="piece black">♟</span></div>
+
+    <!-- Ranks 6 to 3: خالی خانہ (4 rows * 8 = 32) -->
+    <!-- Rank 6 -->
+    <div class="square" aria-hidden="true"></div>
+    <div class="square"></div>
+    <div class="square"></div>
+    <div class="square"></div>
+    <div class="square"></div>
+    <div class="square"></div>
+    <div class="square"></div>
+    <div class="square"></div>
+    <!-- Rank 5 -->
+    <div class="square"></div>
+    <div class="square"></div>
+    <div class="square"></div>
+    <div class="square"></div>
+    <div class="square"></div>
+    <div class="square"></div>
+    <div class="square"></div>
+    <div class="square"></div>
+    <!-- Rank 4 -->
+    <div class="square"></div>
+    <div class="square"></div>
+    <div class="square"></div>
+    <div class="square"></div>
+    <div class="square"></div>
+    <div class="square"></div>
+    <div class="square"></div>
+    <div class="square"></div>
+    <!-- Rank 3 -->
+    <div class="square"></div>
+    <div class="square"></div>
+    <div class="square"></div>
+    <div class="square"></div>
+    <div class="square"></div>
+    <div class="square"></div>
+    <div class="square"></div>
+    <div class="square"></div>
+
+    <!-- Rank 2: white pawns -->
+    <div class="square"><span class="piece white">♙</span></div>
+    <div class="square"><span class="piece white">♙</span></div>
+    <div class="square"><span class="piece white">♙</span></div>
+    <div class="square"><span class="piece white">♙</span></div>
+    <div class="square"><span class="piece white">♙</span></div>
+    <div class="square"><span class="piece white">♙</span></div>
+    <div class="square"><span class="piece white">♙</span></div>
+    <div class="square"><span class="piece white">♙</span></div>
+
+    <!-- Rank 1: white major pieces -->
+    <div class="square"><span class="piece white">♖</span></div>
+    <div class="square"><span class="piece white">♘</span></div>
+    <div class="square"><span class="piece white">♗</span></div>
+    <div class="square"><span class="piece white">♕</span></div>
+    <div class="square"><span class="piece white">♔</span></div>
+    <div class="square"><span class="piece white">♗</span></div>
+    <div class="square"><span class="piece white">♘</span></div>
+    <div class="square"><span class="piece white">♖</span></div>
+  </div>
+</body>
+</html>
